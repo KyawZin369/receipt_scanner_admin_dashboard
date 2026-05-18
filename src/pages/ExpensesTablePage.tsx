@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
 import type { ExpenseRow } from "../types";
 import { sumExpenseItems } from "../utils/money";
+import { formatDate } from "../utils/date";
 
 export function ExpensesTablePage() {
   const [rows, setRows] = useState<ExpenseRow[]>([]);
@@ -89,7 +90,7 @@ export function ExpensesTablePage() {
             {filtered.map((r, i) => (
               <tr key={`${r.merchant}-${r.date}-${i}`}>
                 <td>{r.merchant ?? "—"}</td>
-                <td className="nowrap">{r.date ?? "—"}</td>
+                <td className="nowrap">{formatDate(r.date)}</td>
                 <td>{r.currency ?? "—"}</td>
                 <td>{sumExpenseItems(r.items).toFixed(2)}</td>
                 <td>{r.mart_name?.trim() || "—"}</td>

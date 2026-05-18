@@ -1,15 +1,11 @@
 import type { Worksheet } from "exceljs";
 import type { ExpenseRow, IncomeRow, IncomeSummary } from "../types";
 import { sumExpenseItems } from "../utils/money";
+import { fileStampNow, formatDate, formatDateTime } from "../utils/date";
 
 async function loadExcelJS() {
   const mod = await import("exceljs");
   return mod.default;
-}
-
-function stamp(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}_${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 function downloadBuffer(buffer: BlobPart, filename: string) {
@@ -60,13 +56,13 @@ export async function exportIncomeExcel(incomes: IncomeRow[]) {
       spent_linked: r.spent_linked ?? 0,
       remaining: r.remaining_after_expenses ?? "",
       description: r.description ?? "",
-      created_at: r.created_at ?? "",
+      created_at: formatDateTime(r.created_at, r.created_at ?? ""),
     });
   }
   styleHeaderRow(ws, 1);
 
   const buf = await wb.xlsx.writeBuffer();
-  downloadBuffer(buf, `income-report-${stamp()}.xlsx`);
+  downloadBuffer(buf, `income-report-${fileStampNow()}.xlsx`);
 }
 
 export async function exportExpensesExcel(expenses: ExpenseRow[]) {
@@ -89,7 +85,7 @@ export async function exportExpensesExcel(expenses: ExpenseRow[]) {
   for (const r of expenses) {
     receipts.addRow({
       merchant: r.merchant ?? "",
-      date: r.date ?? "",
+      date: formatDate(r.date, r.date ?? ""),
       currency: r.currency ?? "",
       total: sumExpenseItems(r.items),
       mart: r.mart_name ?? "",
@@ -111,7 +107,7 @@ export async function exportExpensesExcel(expenses: ExpenseRow[]) {
   ];
   for (const r of expenses) {
     const m = r.merchant ?? "";
-    const d = r.date ?? "";
+    const d = formatDate(r.date, r.date ?? "");
     for (const it of r.items ?? []) {
       lines.addRow({
         merchant: m,
@@ -125,7 +121,7 @@ export async function exportExpensesExcel(expenses: ExpenseRow[]) {
   styleHeaderRow(lines, 1);
 
   const buf = await wb.xlsx.writeBuffer();
-  downloadBuffer(buf, `expenses-report-${stamp()}.xlsx`);
+  downloadBuffer(buf, `expenses-report-${fileStampNow()}.xlsx`);
 }
 
 export async function exportFullReportExcel(
@@ -175,7 +171,7 @@ export async function exportFullReportExcel(
       spent_linked: r.spent_linked ?? 0,
       remaining: r.remaining_after_expenses ?? "",
       description: r.description ?? "",
-      created_at: r.created_at ?? "",
+      created_at: formatDateTime(r.created_at, r.created_at ?? ""),
     });
   }
   styleHeaderRow(inc, 1);
@@ -193,7 +189,7 @@ export async function exportFullReportExcel(
   for (const r of expenses) {
     rec.addRow({
       merchant: r.merchant ?? "",
-      date: r.date ?? "",
+      date: formatDate(r.date, r.date ?? ""),
       currency: r.currency ?? "",
       total: sumExpenseItems(r.items),
       mart: r.mart_name ?? "",
@@ -213,7 +209,7 @@ export async function exportFullReportExcel(
   ];
   for (const r of expenses) {
     const m = r.merchant ?? "";
-    const d = r.date ?? "";
+    const d = formatDate(r.date, r.date ?? "");
     for (const it of r.items ?? []) {
       line.addRow({
         merchant: m,
@@ -227,5 +223,5 @@ export async function exportFullReportExcel(
   styleHeaderRow(line, 1);
 
   const buf = await wb.xlsx.writeBuffer();
-  downloadBuffer(buf, `full-report-${stamp()}.xlsx`);
+  downloadBuffer(buf, `full-report-${fileStampNow()}.xlsx`);
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
 import type { IncomeRow } from "../types";
+import { formatDateTime } from "../utils/date";
 
 const RECURRENCE = ["all", "one_time", "monthly", "weekly", "yearly"] as const;
 
@@ -84,7 +85,7 @@ export function IncomeTablePage() {
                 <td>{r.recurrence}</td>
                 <td>{r.spent_linked ?? 0}</td>
                 <td>{r.remaining_after_expenses ?? "—"}</td>
-                <td className="nowrap">{r.created_at?.slice(0, 19) ?? ""}</td>
+                <td className="nowrap">{formatDateTime(r.created_at, "")}</td>
               </tr>
             ))}
           </tbody>

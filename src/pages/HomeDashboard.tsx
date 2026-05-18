@@ -14,7 +14,8 @@ import {
 } from "recharts";
 import { api } from "../api/client";
 import type { ExpenseRow, IncomeRow, IncomeSummary } from "../types";
-import { monthKeyFromDate, parseAmount, sumExpenseItems } from "../utils/money";
+import { parseAmount, sumExpenseItems } from "../utils/money";
+import { monthKeyFromDate } from "../utils/date";
 
 const COLORS = ["#1B6EF3", "#48A4F8", "#34C38F", "#F1B44C", "#F46A6A", "#8892B0"];
 

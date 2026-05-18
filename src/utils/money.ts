@@ -15,10 +15,3 @@ export function sumExpenseItems(items: { price?: string }[] | undefined): number
   if (!items?.length) return 0;
   return items.reduce((acc, it) => acc + parseAmount(it.price), 0);
 }
-
-export function monthKeyFromDate(raw: string | undefined): string {
-  if (!raw?.trim()) return "Unknown";
-  const d = new Date(raw);
-  if (Number.isNaN(d.getTime())) return raw.slice(0, 7) || "Unknown";
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-}

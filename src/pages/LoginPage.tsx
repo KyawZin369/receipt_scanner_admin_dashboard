@@ -74,9 +74,9 @@ export function LoginPage() {
             {busy ? "Signing in…" : "Sign in"}
           </button>
         </form>
-        <p className="login-hint">
+        {/* <p className="login-hint">
           API: <code>{import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}</code>
-        </p>
+        </p> */}
       </div>
     </div>
   );
